@@ -1,174 +1,96 @@
-# 📩 SMS Spam Detection Using Machine Learning
+# SMS Spam Detection using Machine Learning
 
-A Machine Learning project that classifies SMS messages as **Spam** or **Ham (Legitimate)** using Natural Language Processing (NLP) and Multinomial Naive Bayes.
+## 1. Project Overview
 
-The project includes data preprocessing, exploratory data analysis, model training, hyperparameter tuning, model evaluation, and an interactive Streamlit web application.
+An end-to-end Machine Learning project that classifies SMS messages as **Spam** or **Ham (Legitimate)** using Natural Language Processing (NLP).
 
-## 🚀 Project Overview
+The project uses TF-IDF for text feature extraction and Multinomial Naive Bayes for classification. It also includes hyperparameter tuning, MLflow experiment tracking, a prediction script, and an interactive Streamlit application.
 
-Spam messages are unwanted messages that may contain fraudulent links, promotional offers, or misleading information.
+## 2. Business Problem
 
-The objective of this project is to build a machine learning classification system that automatically identifies spam messages and distinguishes them from legitimate messages.
+Spam messages can expose users to fraudulent links, scams, and unwanted advertisements.
 
-### Business Value
+This project aims to automatically identify spam messages and help users distinguish legitimate messages from potentially harmful ones.
 
-- Helps identify unwanted and potentially misleading messages.
-- Reduces the effort required to manually filter SMS messages.
-- Demonstrates how machine learning can solve a real-world text classification problem.
+## 3. Dataset
 
-## 🛠️ Technologies Used
+- Source: UCI SMS Spam Collection
+- Original records: 5,572
+- Columns: `label`, `message`
+- Classes: Ham and Spam
 
-| Technology              | Purpose                   |
-| ----------------------- | ------------------------- |
-| Python                  | Programming language      |
-| Pandas                  | Data manipulation         |
-| NumPy                   | Numerical operations      |
-| Matplotlib              | Data visualization        |
-| Seaborn                 | Statistical visualization |
-| Scikit-learn            | Machine learning          |
-| TF-IDF                  | Text feature extraction   |
-| Multinomial Naive Bayes | Classification algorithm  |
-| Joblib                  | Model serialization       |
-| Streamlit               | Web application           |
-| Git & GitHub            | Version control           |
+## 4. Data Cleaning and EDA
 
-## 📊 Dataset
+- Removed 403 duplicate records.
+- Final dataset: 5,169 messages.
+- Checked missing values and data types.
+- Analyzed message length and word frequencies.
+- Identified class imbalance.
 
-**Dataset:** SMS Spam Collection Dataset
+Final class distribution:
 
-**Source:** UCI Machine Learning Repository
+| Label | Records | Percentage |
+| ----- | ------: | ---------: |
+| Ham   |   4,516 |     87.37% |
+| Spam  |     653 |     12.63% |
 
-The dataset contains 5,572 SMS messages with two categories:
+## 5. Model Development
 
-- `ham` – Legitimate messages.
-- `spam` – Unwanted messages.
+### Baseline Model
 
-Dataset columns:
+Used DummyClassifier with the most frequent class strategy.
 
-| Column  | Description         |
-| ------- | ------------------- |
-| label   | Message category    |
-| message | SMS message content |
+Baseline accuracy: 87.33%.
 
-[UCI SMS Spam Collection Dataset](https://archive.ics.uci.edu/dataset/228/sms+spam+collection)
+The baseline predicted every message as Ham, demonstrating why accuracy alone is insufficient for an imbalanced dataset.
 
-## 🧹 Data Preprocessing
+### Final Model
 
-The following preprocessing steps were performed:
+- Feature extraction: TF-IDF Vectorizer
+- Classification algorithm: Multinomial Naive Bayes
+- Hyperparameter tuning: GridSearchCV
+- Cross-validation: 5-fold
+- Best alpha: 0.01
+- Optimization metric: Spam-class F1 score
 
-1. Loaded the SMS dataset using Pandas.
-2. Checked missing values.
-3. Identified duplicate records.
-4. Removed 403 duplicate records.
-5. Saved the cleaned dataset for further analysis.
+## 6. Model Evaluation
 
-### Dataset Cleaning Results
+Final test results:
 
-| Description               | Records |
-| ------------------------- | ------: |
-| Original dataset          |   5,572 |
-| Duplicate records removed |     403 |
-| Final cleaned dataset     |   5,169 |
+| Metric                   |  Score |
+| ------------------------ | -----: |
+| Accuracy                 | 98.07% |
+| Spam Precision           | 95.87% |
+| Spam Recall              | 88.55% |
+| Spam F1 Score            | 92.06% |
+| Best Cross-Validation F1 | 93.44% |
 
-### Class Distribution
+The model achieves strong spam detection performance while maintaining high precision.
 
-| Category | Records | Percentage |
-| -------- | ------: | ---------: |
-| Ham      |   4,516 |     87.37% |
-| Spam     |     653 |     12.63% |
+## 7. MLflow Experiment Tracking
 
-## 📈 Exploratory Data Analysis
+MLflow is used to track:
 
-Exploratory Data Analysis was performed to understand the dataset.
+- Model parameters
+- Hyperparameter tuning results
+- Evaluation metrics
+- Model artifacts
+- Experiment runs
 
-Key findings:
+The tracking database uses SQLite.
 
-- The dataset contains more legitimate messages than spam messages.
-- Spam messages are generally longer than legitimate messages.
-- Ham messages have an average length of approximately 71 characters.
-- Spam messages have an average length of approximately 138 characters.
-- Common words were analyzed separately for spam and ham messages.
-
-Visualizations included:
-
-- Message length distribution.
-- Spam and ham class distribution.
-- Most frequent words in spam messages.
-- Most frequent words in ham messages.
-
-## 🤖 Model Development
-
-### 1. Train-Test Split
-
-The cleaned dataset was divided into:
-
-- Training data: 80%
-- Testing data: 20%
-
-Stratified sampling was used to maintain the class distribution in both datasets.
-
-### 2. Baseline Model
-
-A Dummy Classifier with the `most_frequent` strategy was used as the baseline.
-
-| Metric   | Baseline Result |
-| -------- | --------------: |
-| Accuracy |          87.33% |
-
-The baseline predicted every message as ham. Although its accuracy appeared reasonable, it failed to identify spam messages.
-
-### 3. Final Machine Learning Model
-
-The final model uses:
-
-**TF-IDF + Multinomial Naive Bayes**
-
-- TF-IDF converts text messages into numerical features.
-- Multinomial Naive Bayes classifies messages into spam or ham.
-- A Scikit-learn Pipeline combines both steps.
-
-### 4. Hyperparameter Tuning
-
-GridSearchCV with 5-fold cross-validation was used to identify the best smoothing parameter.
-
-Best parameter:
-
-`alpha = 0.01`
-
-The model was selected using the spam-class F1-score.
-
-## 📊 Model Evaluation
-
-The final model was evaluated using the held-out test dataset.
-
-| Metric         | Result |
-| -------------- | -----: |
-| Accuracy       | 98.07% |
-| Spam Precision |    96% |
-| Spam Recall    |    89% |
-| Spam F1-score  |    92% |
-
-### Model Performance
-
-The final model significantly outperformed the baseline.
-
-- Accuracy improved from 87.33% to 98.07%.
-- The model identifies approximately 89% of spam messages in the test dataset.
-- Spam precision of approximately 96% indicates that most messages predicted as spam were actually spam.
-
-## ⚙️ Application Features
+## 8. Streamlit Application
 
 The project includes an interactive Streamlit application.
 
 Features:
 
 - Enter an SMS message.
-- Predict whether the message is spam or legitimate.
-- Display the prediction result.
-- Show the model's estimated confidence score.
-- Try example SMS messages.
+- Predict whether it is Spam or Ham.
+- Display prediction confidence.
+- Test sample messages.
 
-## 📂 Project Structure
+## 9. Project Structure
 
 ```text
 sms-spam-detection/
@@ -188,112 +110,82 @@ sms-spam-detection/
 │   ├── 02_eda.ipynb
 │   └── 03_model_training.ipynb
 │
-├── reports/
-│
 ├── src/
 │   ├── download_data.py
 │   ├── preprocessing.py
 │   ├── train.py
 │   └── predict.py
 │
+├── reports/
 ├── .gitignore
 ├── README.md
 └── requirements.txt
 ```
 
-## 💻 Installation and Setup
+## 10. Installation and Execution
 
-### Step 1: Clone the repository
+Clone the repository:
 
 ```bash
 git clone https://github.com/Harikrishna1408-nxtwave/sms-spam-detection.git
-```
-
-### Step 2: Navigate to the project directory
-
-```bash
 cd sms-spam-detection
 ```
 
-### Step 3: Create a virtual environment
+Create a virtual environment:
 
 ```bash
 python -m venv .venv
 ```
 
-### Step 4: Activate the virtual environment
-
-Windows PowerShell:
+Activate it on Windows:
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
+.venv\Scripts\Activate.ps1
 ```
 
-### Step 5: Install dependencies
+Install dependencies:
 
 ```bash
 pip install -r requirements.txt
 ```
 
-### Step 6: Download and prepare the dataset
-
-Run the project's dataset download and preprocessing scripts as configured in the source files.
-
-The trained model file is available in the `models/` directory.
-
-### Step 7: Run the Streamlit application
+Run the Streamlit application:
 
 ```bash
-python -m streamlit run app/app.py
+streamlit run app/app.py
 ```
 
-The application will open in your browser.
+Train the model:
 
-## 🔍 Example Predictions
+```bash
+python src/train.py
+```
 
-| SMS Message                                      | Expected Prediction |
-| ------------------------------------------------ | ------------------- |
-| Hey, are you coming to college tomorrow?         | Ham                 |
-| Congratulations! You won a free prize. Call now! | Spam                |
-| Are we meeting at 5 PM today?                    | Ham                 |
+Run prediction:
 
-## ⚠️ Limitations
+```bash
+python src/predict.py
+```
 
-- The dataset contains older SMS messages and may not represent all modern spam patterns.
-- The model may incorrectly classify unusual or previously unseen messages.
-- Model confidence is an estimated probability, not a guarantee of correctness.
-- Further improvements could include testing additional classification algorithms and larger datasets.
+## 11. Limitations and Future Improvements
 
-## 🔮 Future Improvements
+- Improve recall to identify more spam messages.
+- Explore additional classification algorithms.
+- Evaluate performance on newer SMS datasets.
+- Deploy the application online.
+- Add automated model monitoring.
 
-- Experiment with Logistic Regression and Support Vector Machines.
-- Add more comprehensive text preprocessing.
-- Track experiments using MLflow.
-- Deploy the application to a cloud platform.
-- Improve performance on previously unseen spam messages.
+## 12. My Contribution
 
-## 👨‍💻 My Contributions
+- Collected and explored the dataset.
+- Performed data cleaning and exploratory analysis.
+- Built a baseline classification model.
+- Developed a TF-IDF and Multinomial Naive Bayes pipeline.
+- Tuned hyperparameters using GridSearchCV.
+- Evaluated the model using classification metrics.
+- Integrated MLflow for experiment tracking.
+- Developed a Streamlit application for interactive predictions.
 
-I worked on the complete machine learning workflow:
+## 13. Technologies Used
 
-- Dataset collection and understanding.
-- Data cleaning and preprocessing.
-- Exploratory Data Analysis.
-- Baseline model development.
-- TF-IDF feature extraction.
-- Multinomial Naive Bayes model development.
-- Hyperparameter tuning using GridSearchCV.
-- Model evaluation.
-- Model saving and prediction functionality.
-- Streamlit application development.
-- Git and GitHub version control.
-
-## 📌 Project Links
-
-**GitHub Repository:**
-
-https://github.com/Harikrishna1408-nxtwave/sms-spam-detection
-
----
-
-_Developed as a Machine Learning portfolio project._
+Python | Pandas | NumPy | Scikit-learn | NLP | TF-IDF | Multinomial Naive Bayes | MLflow | SQLite | Streamlit | Joblib | Git | GitHub

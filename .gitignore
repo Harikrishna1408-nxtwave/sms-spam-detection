@@ -1,43 +1,37 @@
-# Python environment
-.venv/
-venv/
-
 # Python cache
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Virtual environment
+.venv/
+venv/
+env/
+
+# Jupyter Notebook
 .ipynb_checkpoints/
 
-# Environment variables
-.env
+# Dataset files
+data/raw/
+data/processed/
 
 # MLflow tracking
 mlruns/
+mlartifacts/
+mlflow.db
+mlflow.db-shm
+mlflow.db-wal
 
-# IDE settings
-.vscode/
+# Model training artifacts
+*.log
+
+# Environment variables
+.env
 
 # Operating system files
 .DS_Store
 Thumbs.db
 
-# Dataset files (download when needed)
-data/raw/
-data/processed/
-
-# Python environment
-.venv/
-venv/
-
-# Python cache
-__pycache__/
-*.pyc
-.ipynb_checkpoints/
-
-# MLflow
-mlruns/
-
-# Environment variables
-.env
-
-# IDE
+# IDE settings
 .vscode/
+.idea/
